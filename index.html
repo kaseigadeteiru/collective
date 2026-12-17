@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企画書：コレクティブ型書店｜一緒に本屋を経営する仲間を探しています</title>
+<meta name="claude:search" content="コレクティブ型書店の企画書。本棚を瀬戸内の島々に見立て、複数人で複業として経営する小さな本屋の構想と、運営メンバー募集。">
+<meta name="description" content="何人かで少しずつ持ち寄って、一緒に経営する小さな本屋「コレクティブ型書店」の企画書です。まずは、一緒に運営する仲間を探しています。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=M+PLUS+Rounded+1c:wght@800&display=swap">
+<style>
+:root{
+  --yellow:#70C9DC; --teal:#A06134; --teal-l:#69C4A0; --amber:#B39545; --green:#A9C167;
+  --ink:#2B2620; --sub:#6B6358; --line:#E0DCCF; --bg:#FCFBF6;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r1:50%;
+  --r2:50%;
+  --r3:50%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',system-ui,sans-serif;font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}
+img{max-width:100%;height:auto;display:block}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* 目次ボタンとパネル */
+.menu-btn{position:fixed;top:14px;right:14px;z-index:20;width:58px;height:54px;border:1.3px solid var(--ink);background:#fff;border-radius:50%;font:700 13px 'Noto Sans JP',sans-serif;color:var(--ink);cursor:pointer;opacity:0;transform:translateY(-12px) rotate(-6deg) scale(.9);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1),background .3s}
+.menu-btn.show{opacity:1;transform:rotate(-4deg);pointer-events:auto}
+.menu-btn:hover{background:var(--yellow)}
+.menu-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.menu-btn[aria-expanded="true"]{opacity:0;pointer-events:none}
+.menu-panel{position:fixed;top:12px;right:12px;z-index:30;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:4px 8px 8px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.08));transform-origin:top right;animation:menuIn .45s cubic-bezier(.3,1.3,.5,1)}
+.menu-panel[hidden]{display:none}
+@keyframes menuIn{from{opacity:0;transform:scale(.85) rotate(3deg)}to{opacity:1;transform:none}}
+.menu-ledge{display:flex;align-items:flex-end;gap:6px;height:40px;border-bottom:1px solid var(--ink);margin:0 40px 6px 0;padding-left:4px}
+.menu-ledge i{display:block;width:11px;height:var(--h,26px);border:1.2px solid var(--ink);border-radius:3px 3px 2px 2px;background:var(--c);transform:translateY(-60px);opacity:0;animation:bookDrop .7s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(.15s + var(--d))}
+.menu-ledge i.o{width:15px;height:15px;border-radius:50%}
+@keyframes bookDrop{to{transform:none;opacity:1}}
+.menu-panel ol{list-style:none;margin:0;padding:0}
+.menu-panel li a{display:flex;gap:10px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:700}
+.menu-panel li a b{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--sub)}
+.menu-panel li a span{position:relative;isolation:isolate;padding:0 2px}
+.menu-panel li a span::before{content:'';position:absolute;z-index:-1;left:-3px;right:-5px;bottom:.02em;height:.42em;background:var(--yellow);border-radius:50%;transform:rotate(-1.4deg) skewX(-10deg);clip-path:inset(0 100% 0 0);transition:clip-path .4s cubic-bezier(.6,.1,.2,1)}
+.menu-panel li a:hover span::before,.menu-panel li a:focus-visible span::before{clip-path:inset(0 0 0 0)}
+.menu-cta{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;height:56px;font-weight:700;text-decoration:none;transform-origin:50% 50%}
+.menu-cta b{font-family:var(--mono);font-weight:400}
+.menu-cta:hover,.menu-cta:focus-visible,.menu-cta:active{animation:ctaWobble 1.1s ease-in-out infinite}
+.menu-cta:hover b,.menu-cta:focus-visible b{display:inline-block;animation:ctaArrow 1.1s ease-in-out infinite}
+@keyframes ctaWobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.2deg) translateY(-1px)}45%{transform:rotate(1.8deg)}70%{transform:rotate(-1deg) translateY(-1px)}85%{transform:rotate(.6deg)}}
+@keyframes ctaArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.menu-close{position:absolute;top:0;right:0;width:36px;height:34px;border:1.2px solid var(--ink);background:#fff;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+.menu-close:hover{background:var(--yellow)}
+
+
+/* 枠：控えめな波線（区切りの波と同じ手ざわり） */
+.wvb{border:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M5 15 Q5 5 15 5 L24 5 Q42 2.6 60 5 Q78 7.2 96 5 L105 5 Q115 5 115 15 L115 24 Q117.4 42 115 60 Q112.8 78 115 96 L115 105 Q115 115 105 115 L96 115 Q78 117.4 60 115 Q42 112.8 24 115 L15 115 Q5 115 5 105 L5 96 Q2.6 78 5 60 Q7.2 42 5 24 Z' fill='none' stroke='%232B2620' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 24 fill / 14px round}
+.wvb-w{border:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M5 15 Q5 5 15 5 L24 5 Q42 2.6 60 5 Q78 7.2 96 5 L105 5 Q115 5 115 15 L115 24 Q117.4 42 115 60 Q112.8 78 115 96 L115 105 Q115 115 105 115 L96 115 Q78 117.4 60 115 Q42 112.8 24 115 L15 115 Q5 115 5 105 L5 96 Q2.6 78 5 60 Q7.2 42 5 24 Z' fill='%23fff' stroke='%232B2620' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 24 fill / 14px round}
+.wvb-s{border:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M5 15 Q5 5 15 5 L24 5 Q42 2.6 60 5 Q78 7.2 96 5 L105 5 Q115 5 115 15 L115 24 Q117.4 42 115 60 Q112.8 78 115 96 L115 105 Q115 115 105 115 L96 115 Q78 117.4 60 115 Q42 112.8 24 115 L15 115 Q5 115 5 105 L5 96 Q2.6 78 5 60 Q7.2 42 5 24 Z' fill='%23E6D7AE' stroke='%232B2620' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 24 fill / 14px round}
+.wvb-g{border:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M5 15 Q5 5 15 5 L24 5 Q42 2.6 60 5 Q78 7.2 96 5 L105 5 Q115 5 115 15 L115 24 Q117.4 42 115 60 Q112.8 78 115 96 L115 105 Q115 115 105 115 L96 115 Q78 117.4 60 115 Q42 112.8 24 115 L15 115 Q5 115 5 105 L5 96 Q2.6 78 5 60 Q7.2 42 5 24 Z' fill='%23C7E9D9' stroke='%232B2620' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 24 fill / 14px round}
+.wvb-b{border:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M5 15 Q5 5 15 5 L24 5 Q42 2.6 60 5 Q78 7.2 96 5 L105 5 Q115 5 115 15 L115 24 Q117.4 42 115 60 Q112.8 78 115 96 L115 105 Q115 115 105 115 L96 115 Q78 117.4 60 115 Q42 112.8 24 115 L15 115 Q5 115 5 105 L5 96 Q2.6 78 5 60 Q7.2 42 5 24 Z' fill='%2370C9DC' stroke='%232B2620' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 24 fill / 14px round}
+
+/* header */
+.site-head{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.site-head .who{font-size:12px;font-weight:700}
+@media (max-width:479px){.site-head .head-label{display:none}}
+.site-head .head-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--sub)}
+.title-row{display:flex;align-items:center;justify-content:flex-start;gap:clamp(8px,3vw,22px)}
+.stamp{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;flex:none;width:clamp(62px,17vw,84px);height:clamp(58px,16vw,80px);margin:-8px -2px -8px 0;background:var(--yellow);border-radius:50%;text-decoration:none;color:var(--ink);transform:rotate(8deg);animation:stamp 4.6s ease-in-out infinite;transition:transform .3s}
+.stamp .st{font-size:clamp(10.5px,2.9vw,12.5px);font-weight:900;line-height:1.35;text-align:center;letter-spacing:.02em}
+.stamp:hover{animation-play-state:paused;transform:rotate(-4deg) scale(1.06)}
+.stamp:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@keyframes stamp{0%,100%{transform:translateX(-5px) rotate(7deg)}50%{transform:translateX(6px) rotate(3deg)}}
+
+/* 表紙 */
+.cover{display:flex;flex-direction:column;gap:18px;padding-bottom:44px}
+.doc-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:9px;height:9px;border:1px solid var(--ink)}
+.dots i:nth-child(1){border-radius:var(--r1)} .dots i:nth-child(2){border-radius:var(--r2)} .dots i:nth-child(3){border-radius:var(--r3)}
+.cover .kicker{margin:0;font-size:14px;font-weight:700;word-break:auto-phrase}
+.cover h1{margin:0;font-family:'M PLUS Rounded 1c','Noto Sans JP',sans-serif;font-size:clamp(26px,7.3vw,48px);line-height:1.15;font-weight:800;letter-spacing:0;white-space:nowrap}
+.cover .sub{margin:0;font-size:clamp(15px,4.2vw,18px);line-height:1.75;font-weight:500;word-break:auto-phrase}
+.island{margin:0 -24px}
+.island svg{width:100%;height:auto;display:block;overflow:visible}
+.cover .body{margin:0;font-size:14px}
+.meta{margin:0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.meta div{padding:10px 0;border-bottom:1px solid var(--line)}
+.meta div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.meta dt{font-family:var(--mono);font-size:10px;color:var(--sub)}
+.meta dd{margin:0;font-size:14px;font-weight:700}
+
+/* 目次 */
+.toc{padding:3px 5px 0}
+.toc p{margin:0 0 6px;font-family:var(--mono);font-size:11px;color:var(--sub)}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:16px;font-size:13px;line-height:1.5}
+.toc li{break-inside:avoid;padding:4px 0}
+.toc a{text-decoration:none;display:flex;gap:6px;align-items:baseline}
+.toc a b{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--sub)}
+.toc a:hover span{text-decoration:underline;text-underline-offset:3px}
+
+/* ボタン */
+.cta{display:flex;flex-direction:column;gap:12px}
+.cover .cta{align-items:center}
+.btn{position:relative;display:flex;justify-content:center;align-items:center;height:60px;max-width:420px;width:calc(100% - 8px);margin:0 4px;padding:0 60px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn .shape{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.btn .txt{position:relative;text-align:center}
+.btn .arrow{position:absolute;right:10px;top:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.btn .arrow svg{position:absolute;inset:0;width:44px;height:44px;overflow:visible}
+.btn .arrow b{position:relative;font-weight:500;transition:transform .3s}
+.btn:hover .arrow b{transform:translateX(3px)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sway{transform-origin:50% 50%;animation:sway 4.8s ease-in-out infinite}
+
+/* 手描き風ハイライト */
+.hl{position:relative;isolation:isolate;padding:0 3px;--hc:var(--c,var(--yellow))}
+.hl::before{content:'';position:absolute;z-index:-1;left:-5px;right:-8px;bottom:.02em;height:.32em;background:var(--hc);border-radius:50%;transform:rotate(-1.6deg) skewX(-10deg);clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.6,.1,.2,1) .25s}
+.in .hl::before,.hl.in::before{clip-path:inset(0 0 0 0)}
+.hl.y{--hc:var(--yellow)}
+.hl.il{padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background-image:linear-gradient(var(--hc),var(--hc));background-repeat:no-repeat;background-position:0 88%;background-size:0% .42em;transition:background-size 1s cubic-bezier(.6,.1,.2,1) .25s}
+.hl.il::before{display:none}
+.in .hl.il,.hl.il.in{background-size:100% .42em}
+
+/* セクション */
+section{position:relative;padding:0 0 60px}
+/* 区切り＝手描きの波と、本をのせた小さな島々 */
+.ledge{position:relative;height:88px;margin-bottom:30px}
+.ledge .wv{position:absolute;left:0;bottom:0;width:100%;height:16px;overflow:visible}
+.ledge .isle{position:absolute;bottom:-3px;transform:translateX(-50%)}
+.ledge .in-i{display:block;transform:translateY(-36px);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1) var(--d),opacity .35s var(--d)}
+.ledge.in .in-i{transform:none;opacity:1}
+.ledge .flt{display:block;animation:islefloat var(--t,6s) ease-in-out var(--dl,0s) infinite}
+.ledge svg{display:block;overflow:visible}
+@keyframes islefloat{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(1.5px,-3px) rotate(-1.2deg)}70%{transform:translate(-1px,-1px) rotate(.8deg)}}
+.s-yellow{--c:var(--yellow)} .s-teal{--c:var(--teal-l)} .s-amber{--c:var(--amber)} .s-green{--c:var(--green)}
+.sec-no{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--sub);letter-spacing:.06em;margin-bottom:12px}
+.sec-no i{width:14px;height:14px;border:1px solid var(--ink);background:var(--c);border-radius:var(--r1)}
+h2{margin:0 0 22px;font-size:clamp(19px,5.4vw,26px);line-height:1.55;font-weight:900;word-break:auto-phrase}
+h3{margin:0 0 6px;font-size:17px;line-height:1.5;font-weight:700;word-break:auto-phrase}
+p{margin:0 0 1em}
+.note{font-size:13px;color:var(--sub)}
+
+/* コンセプトの模式図：島に舟で本を持ち寄る */
+.schema{margin:24px 0 8px}
+.schema svg{width:100%;height:auto;display:block;overflow:visible}
+.schema figcaption{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:13px;line-height:1.45;font-weight:700;margin-top:8px}
+.schema .isl{transform:translateY(28px);opacity:0;transition:transform 1s cubic-bezier(.3,1.35,.5,1),opacity .4s}
+.schema.in .isl{transform:none;opacity:1}
+.schema .i2{transition-delay:.25s} .schema .i3{transition-delay:.5s}
+
+
+/* お店のしくみの図 */
+.map{margin:24px auto 8px;max-width:480px}
+.map svg{width:100%;height:auto;display:block;overflow:visible}
+.map .float{animation-duration:6.8s}
+.floors{margin:14px 0 12px;display:flex;flex-direction:column;gap:0}
+.fl{position:relative;display:grid;grid-template-columns:44px 4.5em 1fr;gap:10px;align-items:start;padding:2px 2px;font-size:14px}
+.fl.up{}
+.fl.down{margin-top:-4px}
+.fl .tag{font-family:var(--mono);font-size:12px;width:38px;height:30px;border:1px solid var(--ink);background:#fff;border-radius:var(--r1);display:flex;align-items:center;justify-content:center}
+.fl b{font-size:16px;line-height:30px}
+@media (max-width:479px){.fl{grid-template-columns:40px 1fr}.fl > span:last-child{grid-column:1/-1}}
+
+/* カード */
+.merits{margin:30px 0 6px}
+.merits-head{font-size:17px;margin:0 0 14px}
+.merits ul{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr;gap:14px}
+.merits li{position:relative;padding:2px 4px 2px 34px}
+.merits li:nth-child(2){border-radius:38px 14px 32px 20px/16px 36px 14px 30px}
+.merits li:nth-child(3){border-radius:20px 42px 12px 30px/38px 18px 30px 12px}
+.merits li:nth-child(4){border-radius:34px 18px 40px 14px/14px 32px 20px 38px}
+.merits li::before{content:'';position:absolute;left:2px;top:5px;width:18px;height:17px;border:1px solid var(--ink);background:var(--mc);border-radius:50%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.merits li:hover::before{transform:rotate(-20deg) scale(1.15)}
+.merits li b{display:block;font-size:15px;line-height:1.55;margin-bottom:4px;word-break:auto-phrase}
+.merits li span{display:block;font-size:13.5px;line-height:1.75}
+.merits li:nth-child(2){transition-delay:.08s}.merits li:nth-child(3){transition-delay:.16s}.merits li:nth-child(4){transition-delay:.24s}
+@media (min-width:720px){.merits ul{grid-template-columns:1fr 1fr}}
+
+/* 特徴 */
+.features{list-style:none;margin:24px 0 0;padding:0;counter-reset:f}
+.features li{counter-increment:f;display:grid;grid-template-columns:48px 1fr;gap:4px 12px;padding:18px 0;border-top:1px solid var(--line)}
+.features li::before{content:counter(f,decimal-leading-zero);grid-row:span 2;font-family:var(--mono);font-size:13px;width:40px;height:38px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--fc);border-radius:var(--r1);transition:border-radius .6s ease}
+.features li:hover::before{border-radius:var(--r3)}
+.features li:nth-child(1){--fc:var(--yellow)} .features li:nth-child(2){--fc:var(--amber)} .features li:nth-child(2)::before{border-radius:var(--r2)}
+.features li:nth-child(3){--fc:var(--green)} .features li:nth-child(3)::before{border-radius:var(--r3)}
+.features p{margin:0;font-size:14px}
+
+/* 表 */
+.spec{margin:0;border-top:1px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spec dt{font-weight:700;font-size:14px}
+.spec dd{margin:0;font-size:14px}
+.roles{width:100%;border-collapse:collapse;font-size:14px}
+.roles th,.roles td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.roles thead th{border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:11px;font-weight:500;color:var(--sub)}
+.roles td:first-child{font-weight:700;white-space:nowrap}
+.roles tbody tr{transition:background .3s}
+.roles tbody tr:hover{background:#E8F6F9}
+.roles tr.main td:first-child .hl{--hc:var(--yellow)}
+
+/* 条件リスト */
+.wish{list-style:none;margin:18px 0 0;padding:0;counter-reset:w}
+.wish li{counter-increment:w;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:14.5px}
+.wish li:last-child{border-bottom:1px solid var(--line)}
+.wish li::before{content:counter(w);position:absolute;left:0;top:11px;width:26px;height:24px;border:1px solid var(--ink);border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;background:#fff;transition:background .4s}
+.wish li:nth-child(odd)::before{border-radius:var(--r1)}
+.wish.in li::before{background:var(--yellow)}
+
+/* 数字 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.stats div{padding:14px 0 14px 12px}
+.stats div:first-child{padding-left:0}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;white-space:nowrap;font-size:clamp(19px,5.4vw,30px);font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:4px}
+.stats .hl{padding:0 2px}
+.stats .lbl{display:block;font-family:var(--mono);font-size:11px;color:var(--sub)}
+.stats small{font-size:.5em}
+
+/* 進め方 */
+.flow{list-style:none;margin:20px 0 0;padding:0;counter-reset:s;position:relative}
+.flow li{counter-increment:s;position:relative;padding:0 0 22px 46px}
+.flow li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:28px;border:1px solid var(--ink);background:var(--bg);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;z-index:1;border-radius:var(--r1);transition:background .4s}
+.flow li:nth-child(even)::before{border-radius:var(--r2)}
+.flow li::after{content:'';position:absolute;left:15px;top:30px;bottom:0;border-left:1px dashed var(--ink);transform-origin:top;transform:scaleY(0);transition:transform .5s ease .2s}
+.flow li.in::after{transform:scaleY(1)}
+.flow li.in::before{background:var(--c)}
+.flow li:last-child::after{display:none}
+.flow p{margin:0;font-size:14px}
+
+/* よくある質問 */
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:12px 34px 12px 0;font-weight:700;font-size:15px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:2px;top:12px;width:24px;height:22px;border:1px solid var(--ink);border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:400;line-height:1;transition:transform .3s,background .3s}
+.faq details[open] summary::after{content:'−';background:var(--c);transform:rotate(180deg)}
+.faq details p{font-size:14px;margin:0 0 14px;animation:rise .4s ease}
+
+/* 声をかける */
+.contact{background:#F1E8CF;margin:0 -24px;padding:0 24px 56px;overflow:hidden}
+.contact .sec-no i{background:#fff}
+.contact .hl{--hc:#70C9DC}
+.contact .alt{margin-top:22px;font-size:14px}
+.contact .alt a{text-underline-offset:3px}
+.contact .tell{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.contact .tell li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed rgba(43,38,32,.35)}
+.contact .tell li::before{content:'';position:absolute;left:2px;top:13px;width:11px;height:10px;border:1px solid var(--ink);background:#fff;border-radius:var(--r1)}
+.addr{display:inline-block;font-family:var(--mono);font-size:15px;padding:0 4px;user-select:all}
+
+/* 企画者 */
+.profile{display:grid;grid-template-columns:1fr;gap:18px}
+.profile img{width:150px;height:auto;aspect-ratio:3/4;object-fit:cover}
+.profile .name{font-size:18px;font-weight:900;margin:0 0 8px}
+.profile p{font-size:14px}
+.links{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--ink)}
+.links li{border-bottom:1px solid var(--line);position:relative}
+.links a{position:relative;display:grid;grid-template-columns:5.8em 1fr;align-items:center;gap:8px;padding:11px 2px;text-decoration:none;font-size:14px}
+.links .k{font-family:var(--mono);font-size:11px;color:var(--sub)}
+.links .lt{position:relative;isolation:isolate;justify-self:start;padding:0 3px;font-weight:700}
+.links .lt::before{content:'';position:absolute;z-index:-1;left:-4px;right:-6px;bottom:.02em;height:.45em;background:var(--yellow);border-radius:50%;transform:rotate(-1.4deg) skewX(-10deg);clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.6,.1,.2,1)}
+.links a:hover .lt::before,.links a:active .lt::before,.links a:focus-visible .lt::before{clip-path:inset(0 0 0 0)}
+.links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.parade{position:absolute;bottom:-1px;height:56px;overflow:hidden;pointer-events:none}
+.parade .row{position:absolute;left:24px;bottom:0;display:flex;align-items:flex-end;gap:5px;padding-left:2px}
+.parade i{display:block;flex:none;border:1.2px solid var(--ink);background:var(--c);transform:translateX(var(--off,600px)) rotate(-14deg);transition:transform .9s cubic-bezier(.3,1.25,.5,1)}
+.parade i.bk{width:var(--w);height:var(--h);border-radius:3px 3px 2px 2px}
+.parade i.o{width:var(--w);height:var(--w);border-radius:50%}
+.links a:hover .parade i,.links a:focus-visible .parade i,.links a:active .parade i,.links a.go .parade i{transform:translateX(0) rotate(var(--t,0deg));transition-delay:calc(var(--k)*.07s)}
+footer{padding:36px 0 48px;font-family:var(--mono);font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 動き */
+.drop{transform:translateY(-280px);animation:drop .9s cubic-bezier(.3,1.4,.5,1) forwards}
+.rise{opacity:0;transform:translateY(8px);animation:rise .6s ease forwards}
+.wig{transform-box:fill-box;transform-origin:50% 100%;animation:wig 3.2s ease-in-out 2.2s infinite}
+.bob{animation:bob 3.6s ease-in-out infinite}
+.bob2{animation:bob 4.2s ease-in-out .8s infinite}
+.wave{animation:wave 6s ease-in-out infinite}
+.float{transform-box:fill-box;transform-origin:50% 80%;animation:float 6s ease-in-out infinite}
+.f1{animation-duration:6.4s}.f2{animation-duration:5.2s;animation-delay:-1.8s}.f3{animation-duration:7s;animation-delay:-3.1s}.f4{animation-duration:4.6s;animation-delay:-.9s}
+.route{animation:dash 2.8s linear infinite}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1deg) translateY(-1px)}}
+@keyframes drop{to{transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-5deg)}94%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(2px,-5px) rotate(-1.2deg)}65%{transform:translate(-2px,-2px) rotate(1deg)}}
+@keyframes dash{to{stroke-dashoffset:-18}}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .drop,.rise,.wig,.sway,.stamp,.bob,.bob2,.wave,.float,.route,.menu-panel,.menu-ledge i,.menu-cta,.menu-cta b{animation:none!important;opacity:1;transform:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .hl::before{clip-path:none;transition:none}
+  .hl.il{background-size:100% .42em;transition:none}
+  .schema .isl{transform:none;opacity:1}
+  .ledge .in-i{transform:none;opacity:1;transition:none}
+  .ledge .flt{animation:none}
+  .flow li::after{transform:none}
+  .parade{display:none}
+  html{scroll-behavior:auto}
+}
+@media (min-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 32px}
+  .island{margin:0}
+  .profile{grid-template-columns:160px 1fr;gap:28px}
+  .contact{margin:0 -32px;padding-left:32px;padding-right:32px}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span>目次</span></button>
+<nav id="menu-panel" class="menu-panel wvb-w" aria-label="目次" hidden>
+  <div class="menu-ledge" aria-hidden="true"><i style="--c:#A06134;--h:30px;--d:0s"></i><i class="o" style="--c:#70C9DC;--d:.06s"></i><i style="--c:#B39545;--h:24px;--d:.12s"></i><i style="--c:#fff;--h:34px;--d:.18s"></i><i class="o" style="--c:#69C4A0;--d:.24s"></i><i style="--c:#A9C167;--h:22px;--d:.3s"></i></div>
+  <ol>
+    <li><a href="#history"><b>01</b><span>経緯</span></a></li>
+    <li><a href="#concept"><b>02</b><span>コンセプト</span></a></li>
+    <li><a href="#shop"><b>03</b><span>どんなお店か</span></a></li>
+    <li><a href="#structure"><b>04</b><span>お店のしくみ</span></a></li>
+      <li><a href="#money"><b>05</b><span>お金のしくみ</span></a></li>
+    <li><a href="#numbers"><b>06</b><span>今の見立て</span></a></li>
+    <li><a href="#members"><b>07</b><span>仲間を探しています</span></a></li>
+    <li><a href="#flow"><b>08</b><span>進め方</span></a></li>
+    <li><a href="#faq"><b>09</b><span>よくある質問</span></a></li>
+  </ol>
+  <a class="menu-cta wvb-b" href="#contact">声をかける <b aria-hidden="true">→</b></a>
+  <button class="menu-close" type="button" aria-label="目次を閉じる">×</button>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="roughL" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<div class="wrap">
+<header class="site-head">
+  <span class="who">企画：今井峻介（書店「火星が出ている」）</span>
+  <span class="head-label">COLLECTIVE BOOKSTORE</span>
+</header>
+
+<main>
+<!-- 表紙 -->
+<div class="cover">
+  <div class="rise" style="display:flex;flex-direction:column;gap:12px;animation-delay:.1s">
+    <span class="doc-label"><span class="dots" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i></span>PROPOSAL｜企画書</span>
+    <p class="kicker">本棚は、ひとつの島。</p>
+    <div class="title-row"><h1><span class="hl y in">コレクティブ型書店</span></h1><a class="stamp" href="#members" aria-label="仲間募集中。仲間を探していますへ移動"><span class="st">仲間<br>募集中</span></a></div>
+    <p class="sub">瀬戸内の小さな島々のように、何人かがそれぞれの本棚を持ち寄って、一緒に経営する本屋。離れているけど、つながっている。本業や暮らしを手放さずに、長く続けていく本屋です。</p>
+  </div>
+
+  <figure class="island" style="margin-top:0;margin-bottom:0;cursor:pointer">
+    <svg viewBox="0 0 390 262" role="img" aria-label="海に浮かぶ大きさや色のちがう小さな島々。どの島にも本が立っていて、島と島は点線の航路でつながり、そのあいだを小舟が行き来している">
+      <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <!-- 海 -->
+      <path d="M18 176 Q30 96 140 86 Q220 70 300 96 Q380 120 372 190 Q360 250 250 248 Q120 252 50 234 Q8 220 18 176 Z" fill="#E8F6F9"/>
+      <!-- 航路（島は動いても、航路はつながっている） -->
+      <g class="route" fill="none" stroke="#2B2620" stroke-width="1.1" stroke-dasharray="4 5" stroke-linecap="round" opacity=".6">
+        <path d="M146 158 Q166 130 182 122"/><path d="M250 122 Q278 134 288 158"/><path d="M118 180 Q146 210 178 224"/><path d="M224 224 Q252 212 270 190"/>
+      </g>
+      <!-- 島ごとの本棚（それぞれ別のリズムで浮かぶ） -->
+      <g stroke="#2B2620" stroke-width="1.5" stroke-linejoin="round" filter="url(#rough)">
+        <g class="float f1">
+          <g class="drop" style="animation-delay:.2s"><g class="pb" data-cx="82" data-by="152"><rect x="74" y="96" width="16" height="56" rx="3" fill="#A06134"/></g></g>
+          <g class="drop" style="animation-delay:.3s"><g class="pb" data-cx="99" data-by="152"><rect x="92" y="108" width="14" height="44" rx="3" fill="#B39545"/></g></g>
+          <g class="drop" style="animation-delay:.4s"><g class="pb" data-cx="117" data-by="152" data-shy="1"><g class="wig"><rect x="108" y="88" width="18" height="64" rx="3" fill="#fff"/><path d="M112 100 h10 M112 106 h7" stroke-linecap="round"/></g></g></g>
+          <path d="M42.0 170.0 Q55.2 162.0 75.0 154.0 Q90.4 140.0 110.2 146.0 Q132.2 152.0 152.0 170.0 Q119.0 179.0 91.5 177.0 Q58.5 179.0 42.0 170.0 Z" fill="#E6D7AE"/>
+        </g>
+        <g class="float f2">
+          <g class="drop" style="animation-delay:.55s"><g class="pb" data-cx="207" data-by="114"><rect x="200" y="68" width="14" height="46" rx="3" fill="#69C4A0"/></g></g>
+          <g class="drop" style="animation-delay:.65s"><g class="pb" data-cx="224" data-by="114"><rect x="216" y="56" width="16" height="58" rx="3" fill="#70C9DC"/><path d="M220 70 h8" stroke-linecap="round"/></g></g>
+          <path d="M176.0 132.0 Q182.2 118.0 201.0 116.0 Q211.1 108.0 224.4 114.0 Q244.6 120.0 254.0 132.0 Q234.5 141.0 215.0 140.0 Q191.6 141.0 176.0 132.0 Z" fill="#D4E3B3"/>
+        </g>
+        <g class="float f3">
+          <g class="drop" style="animation-delay:.8s"><g class="pb" data-cx="298" data-by="166"><rect x="290" y="116" width="16" height="50" rx="3" fill="#B39545"/></g></g>
+          <g class="drop" style="animation-delay:.9s"><g class="pb" data-cx="318" data-by="166"><rect x="308" y="100" width="20" height="66" rx="3" fill="#A06134"/><path d="M313 116 h10" stroke="#fff" stroke-linecap="round"/></g></g>
+          <g class="drop" style="animation-delay:1s"><g class="pb" data-cx="337" data-by="166"><g transform="rotate(8 337 166)"><rect x="330" y="124" width="14" height="42" rx="3" fill="#fff"/></g></g></g>
+          <path d="M258.0 176.0 Q262.2 165.0 289.8 165.0 L316.3 164.0 Q344.9 162.0 357.6 170.0 Q368.2 178.0 357.6 182.0 Q334.3 187.0 317.4 182.0 Q300.4 189.0 279.2 186.0 Q255.9 184.0 258.0 176.0 Z" fill="#E9CDB4"/>
+        </g>
+        <g class="float f4">
+          <g class="drop" style="animation-delay:1.1s"><g class="pb" data-cx="200" data-by="218"><rect x="194" y="184" width="12" height="34" rx="3" fill="#A9C167"/></g></g>
+          <path d="M172.0 236.0 Q178.7 224.0 197.2 219.0 Q216.8 215.0 225.8 226.0 Q231.4 236.0 216.8 241.0 Q200.0 245.0 172.0 236.0 Z" fill="#C7E9D9"/>
+        </g>
+      </g>
+      <!-- 波 -->
+      <g fill="none" stroke="#2B2620" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+        <g class="wave"><path d="M10 206 q10 -6 20 0 t20 0 M300 226 q10 -6 20 0 t20 0 M272 96 q10 -6 20 0 t20 0"/></g>
+        <path d="M60 118 q10 -6 20 0 t20 0 M110 236 q10 -6 20 0 M330 128 q10 -6 20 0"/>
+      </g>
+      <!-- 行き来する小舟 -->
+      <g stroke="#2B2620" stroke-width="1.3" stroke-linejoin="round">
+        <g class="ferry" data-rest="150 206"><rect x="-4" y="-12" width="6" height="12" rx="2" fill="#69C4A0"/><rect x="3" y="-9" width="5" height="9" rx="2" fill="#B39545"/><path d="M-14 0 h28 q-3 9 -14 9 q-11 0 -14 -9 Z" fill="#fff"/>
+          <animateMotion dur="14s" repeatCount="indefinite" path="M165 162 a40 14 0 1 0 80 0 a40 14 0 1 0 -80 0"/></g>
+      </g>
+      <text x="195" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="#555">COLLECTIVE BOOKSTORE</text>
+    </svg>
+  </figure>
+
+  <p class="body rise" style="animation-delay:.4s">書店「火星が出ている」の今井が温めている、もう一つの本屋の構想です。ひとりの店主がすべてを背負うのではなく、何人かがそれぞれの本業や暮らしを続けながら、一緒に経営する。そんな小さな本屋を、まずは一緒にやってくれる仲間を探すところから始めます。</p>
+
+  <dl class="meta">
+    <div><dt>いま探しているもの</dt><dd><span class="hl y in">一緒に経営する仲間</span></dd></div>
+    <div><dt>開店</dt><dd>仲間が集まってから</dd></div>
+  </dl>
+
+  <div class="cta">
+    <a class="btn sway" href="#contact"><svg class="shape" viewBox="0 0 342 60" preserveAspectRatio="none" aria-hidden="true"><path class="js-btn" fill="#70C9DC" stroke="#2B2620" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><span class="txt">声をかける</span><span class="arrow"><svg viewBox="0 0 44 44" aria-hidden="true"><path class="js-dot" fill="#fff" stroke="#2B2620" stroke-width="1"/></svg><b>→</b></span></a>
+  </div>
+
+  <nav class="toc wvb" aria-label="目次">
+    <p>目次</p>
+    <ol>
+      <li><a href="#history"><b>01</b><span>経緯</span></a></li>
+      <li><a href="#concept"><b>02</b><span>コンセプト</span></a></li>
+      <li><a href="#shop"><b>03</b><span>どんなお店か</span></a></li>
+      <li><a href="#structure"><b>04</b><span>お店のしくみ</span></a></li>
+      <li><a href="#money"><b>05</b><span>お金のしくみ</span></a></li>
+      <li><a href="#numbers"><b>06</b><span>今の見立て</span></a></li>
+      <li><a href="#members"><b>07</b><span>仲間を探しています</span></a></li>
+      <li><a href="#flow"><b>08</b><span>進め方</span></a></li>
+      <li><a href="#faq"><b>09</b><span>よくある質問</span></a></li>
+      <li><a href="#contact"><b>10</b><span>声をかける</span></a></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- 01 経緯 -->
+<section id="history" class="s-yellow">
+  <div class="sec-no rv"><i></i>01 経緯</div>
+  <h2 class="rv"><span class="hl">一度止まった構想を、もう一度はじめます</span></h2>
+  <p class="rv">「火星が出ている」は、2024年8月から高円寺のシェア型書店で棚を借りて営業してきた本屋です。今の店舗での営業は2027年3月末までで、その先はカフェや宿の一角に本棚を置く「ポケット型書店」として続ける準備をしています。</p>
+  <p class="rv">それとは別に、もっと腰を据えた「自分たちのお店」をつくる構想も温めてきました。2026年には、3人のチームで半年ほどかけて、お店のコンセプト、物件の条件、お金の計画、運営のしかたまで具体的に検討しました。けれど、それぞれの事情でチームを続けることが難しくなり、構想はいったん止まっています。</p>
+  <p class="rv">それでも、このアイデアは手放したくないと思っています。検討してきた中身を土台に、<span class="hl il">もう一度、一緒にやる仲間を探すところから</span>始めます。この企画書は、そのためのものです。</p>
+</section>
+
+<!-- 02 コンセプト -->
+<section id="concept" class="s-teal">
+  <div class="sec-no rv"><i></i>02 コンセプト</div>
+  <h2 class="rv"><span class="hl">瀬戸内の島々のような、本屋</span></h2>
+  <p class="rv">瀬戸内海には、小さな島がいくつも浮かんでいます。一つひとつの島に、それぞれの暮らしや景色があって、島どうしは船でつながり、行き来しながら助けあっている。この本屋は、そんな島々のような姿を目指しています。</p>
+  <p class="rv">本棚の一つひとつを、一つの島に見立てています。運営メンバーの棚も、棚主さんの棚も、それぞれが自分の選んだ本で、自分らしい島をつくる。島どうしは独立していて、でも同じ海でつながっていて、全体で一つのお店の景色になる。<span class="hl il">離れているけど、つながっている。協力するけど、独立している。</span>そんな関係のまま、何人かで一緒に経営する本屋です。</p>
+  <figure class="schema rv" aria-label="色のちがう3つの小さな島に、それぞれ本が立っている。島と島は点線の航路でつながり、小舟が行き来している模式図">
+    <svg viewBox="0 20 370 132" aria-hidden="true">
+      <defs><filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <path d="M14 120 Q185 160 356 120 L356 150 L14 150 Z" fill="#E8F6F9" stroke="none"/>
+      <path id="route" class="route" d="M100 112 Q143 136 185 112 Q227 88 270 112" fill="none" stroke="#2B2620" stroke-width="1.1" stroke-dasharray="4 5" opacity=".7"/>
+      <g stroke="#2B2620" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" filter="url(#rough2)">
+        <g class="isl i1"><g class="float f1"><rect x="44" y="58" width="12" height="44" rx="2" fill="#A06134"/><rect x="58" y="68" width="10" height="34" rx="2" fill="#B39545"/><rect x="70" y="52" width="13" height="50" rx="2" fill="#fff"/><path d="M22.0 120.0 Q28.4 106.0 47.6 104.0 Q58.0 96.0 71.6 102.0 Q92.4 108.0 102.0 120.0 Q82.0 129.0 62.0 128.0 Q38.0 129.0 22.0 120.0 Z" fill="#E6D7AE"/></g></g>
+        <g class="isl i2"><g class="float f2"><rect x="170" y="44" width="11" height="38" rx="2" fill="#69C4A0"/><rect x="183" y="36" width="14" height="46" rx="2" fill="#70C9DC"/><path d="M149.0 100.0 Q157.6 92.0 170.6 84.0 Q180.7 70.0 193.6 76.0 Q208.0 82.0 221.0 100.0 Q199.4 109.0 181.4 107.0 Q159.8 109.0 149.0 100.0 Z" fill="#D4E3B3"/></g></g>
+        <g class="isl i3"><g class="float f3"><rect x="292" y="64" width="12" height="38" rx="2" fill="#B39545"/><rect x="306" y="54" width="14" height="48" rx="2" fill="#A9C167"/><rect x="322" y="70" width="10" height="32" rx="2" fill="#fff"/><path d="M269.0 112.0 Q272.3 101.0 293.6 101.0 L314.1 100.0 Q336.2 98.0 346.1 106.0 Q354.3 114.0 346.1 118.0 Q328.0 123.0 314.9 118.0 Q301.8 125.0 285.4 122.0 Q267.4 120.0 269.0 112.0 Z" fill="#E9CDB4"/></g></g>
+      </g>
+      <g class="ferry" data-rest="143 124" stroke="#2B2620" stroke-width="1.2" stroke-linejoin="round"><rect x="-3" y="-10" width="6" height="10" rx="2" fill="#69C4A0"/><path d="M-12 0 h24 q-3 8 -12 8 q-9 0 -12 -8 Z" fill="#fff"/><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#route"/></animateMotion></g>
+    </svg>
+    <figcaption><span>わたしの棚</span><span>あなたの棚</span><span>だれかの棚</span></figcaption>
+  </figure>
+  <ol class="features">
+    <li class="rv"><h3>それぞれの島を持ちながら、一緒に経営する</h3><p>本屋だけで生活を立てることは目指しません。それぞれが本業や暮らしを続け、自分の棚を持ちながら、役割を分けあってお店を経営します。ひとりで背負わないから、続けられる。</p></li>
+    <li class="rv"><h3>負けを小さくして、続けることを大事にする</h3><p>大きく勝つことより、大きく負けないことを優先します。お金の計画は控えめに見積もり、「ここまでいかなければやめる」という基準も、始める前に決めておきます。</p></li>
+    <li class="rv"><h3>関わりしろを、ひらいておく</h3><p>棚を借りる人、たまに手伝う人、遠くから応援する人。いろいろな距離で関われる余白をつくります。ただし、無理にコミュニティをつくったり、関わりを義務にしたりはしません。</p></li>
+  </ol>
+</section>
+
+<!-- 03 どんなお店か -->
+<section id="shop" class="s-amber">
+  <div class="sec-no rv"><i></i>03 どんなお店か</div>
+  <h2 class="rv"><span class="hl">今、思い描いているお店</span></h2>
+  <p class="rv">これまでの検討で考えてきたお店の姿です。仲間が集まったら、ここも一緒に見直します。</p>
+  <dl class="spec rv">
+    <div><dt>広さ</dt><dd>5〜10坪ほど（8坪くらいがちょうどいいと考えています）</dd></div>
+    <div><dt>場所</dt><dd>東京近郊。駅から歩いて5分以内（エリアは仲間と決めます）</dd></div>
+    <div><dt>家賃</dt><dd>月10万円以下</dd></div>
+    <div><dt>本</dt><dd>新刊と古本。運営メンバーの棚と、棚を借りてくれる「棚主」さんの棚（7人ほど）で構成</dd></div>
+    <div><dt>本以外</dt><dd>コーヒー、読書会などのイベント。雑貨は置きません</dd></div>
+    <div><dt>営業</dt><dd>運営メンバーで分担。曜日や時間は、メンバーの暮らしに合わせて決めます</dd></div>
+  </dl>
+</section>
+
+<!-- 04 お店のしくみ -->
+<section id="structure" class="s-teal">
+  <div class="sec-no rv"><i></i>04 お店のしくみ</div>
+  <h2 class="rv"><span class="hl">いくつもの島が集まる、諸島のような本屋</span></h2>
+  <p class="rv">お店全体を「諸島」、本棚の一つひとつを「島」に見立てると、関わる人の関係はこんなふうになります。まんなかの島が、お店を経営する運営チーム。そのまわりに、棚主さんたちの島が浮かびます。棚主さんどうしも航路でつながっていて、お客さんは舟で島から島へめぐりながら、本と出会っていきます。</p>
+  <figure class="map rv" aria-label="お店のしくみの図。お店は諸島。まんなかに運営チームの島、そのまわりに棚主の島が4つ浮かぶ。棚主の島どうしは点線の航路でぐるりとつながり、連携・協力している。お客さんは舟でその航路をめぐり、島から島へ本と出会う。棚主から運営チームへ棚料、運営チームから棚主へ本の売上が戻る。外にはサポーターがいて、運営チームを寄付で応援する。">
+    <svg viewBox="0 -34 400 504" aria-hidden="true">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2B2620"/></marker>
+      <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#70C9DC"/></marker></defs>
+      <path d="M22 160 Q10 70 110 50 Q200 30 290 48 Q392 66 384 170 Q396 280 368 344 Q330 418 200 416 Q78 418 36 346 Q6 280 22 160 Z" fill="#E8F6F9"/>
+      <text x="200" y="-20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" fill="#6B6358">お店 ＝ 島々が集まる諸島</text>
+      <!-- 島めぐりの航路（棚主どうしの連携・協力） -->
+      <g class="route" fill="none" stroke="#70C9DC" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round">
+        <path d="M128 70 C180 44 222 44 272 70" marker-end="url(#ahb)"/>
+        <path d="M352 118 C384 178 384 258 352 304" marker-end="url(#ahb)"/>
+        <path d="M272 362 C222 388 178 388 128 362" marker-end="url(#ahb)"/>
+        <path d="M48 304 C16 258 16 178 48 118" marker-end="url(#ahb)"/>
+      </g>
+      <text x="200" y="0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2620">棚主どうしも、つながって協力する</text>
+      <!-- 運営チームとの航路 -->
+      <g class="route" fill="none" stroke="#2B2620" stroke-width="1.1" stroke-dasharray="3 5" opacity=".65">
+        <path d="M134 150 L158 188"/><path d="M296 116 L244 188"/><path d="M104 318 L152 250"/><path d="M296 318 L248 250"/>
+      </g>
+      <g font-size="11" fill="#2B2620">
+        <path d="M120 148 l16 22" stroke="#2B2620" stroke-width="1.1" fill="none" marker-end="url(#ah)"/><text x="114" y="164" text-anchor="end">棚料</text>
+        <path d="M282 170 l16 -22" stroke="#2B2620" stroke-width="1.1" fill="none" marker-end="url(#ah)"/><text x="304" y="166">売上を</text><text x="304" y="180">お返し</text>
+      </g>
+      <g class="float f1"><g stroke="#2B2620" stroke-width="1.3" stroke-linejoin="round"><rect x="66.2" y="59" width="9" height="30" rx="2" fill="#A06134"/><rect x="76.8" y="67" width="8" height="22" rx="2" fill="#B39545"/><rect x="86.2" y="55" width="10" height="34" rx="2" fill="#fff"/><path d="M34.0 98.0 Q43.6 82.0 82.0 80.0 Q120.4 82.0 130.0 98.0 Q110.8 108.0 82.0 108.0 Q53.2 108.0 34.0 98.0 Z" fill="#D4E3B3"/></g><path d="M29 114 q7 -4 14 0 t14 0 M106 116 q6 -4 12 0" fill="none" stroke="#70C9DC" stroke-width="1.3" stroke-linecap="round"/><text x="82" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2620">棚主</text></g>
+      <g class="float f2"><g stroke="#2B2620" stroke-width="1.3" stroke-linejoin="round"><rect x="307.0" y="63" width="9" height="26" rx="2" fill="#69C4A0"/><rect x="317.5" y="53" width="10" height="36" rx="2" fill="#A9C167"/><path d="M273.0 102.0 Q283.8 94.0 300.0 86.0 Q312.6 72.0 328.8 78.0 Q346.8 84.0 363.0 102.0 Q336.0 111.0 313.5 109.0 Q286.5 111.0 273.0 102.0 Z" fill="#E9CDB4"/></g><path d="M268 114 q7 -4 14 0 t14 0 M340 116 q6 -4 12 0" fill="none" stroke="#70C9DC" stroke-width="1.3" stroke-linecap="round"/><text x="318" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2620">棚主</text></g>
+      <g class="float f3"><g stroke="#2B2620" stroke-width="1.3" stroke-linejoin="round"><rect x="62.8" y="303" width="9" height="30" rx="2" fill="#70C9DC"/><rect x="73.2" y="313" width="8" height="20" rx="2" fill="#fff"/><rect x="82.8" y="307" width="9" height="26" rx="2" fill="#A06134"/><path d="M26.0 340.0 Q30.2 329.0 57.2 329.0 L83.2 328.0 Q111.3 326.0 123.8 334.0 Q134.2 342.0 123.8 346.0 Q100.9 351.0 84.2 346.0 Q67.6 353.0 46.8 350.0 Q23.9 348.0 26.0 340.0 Z" fill="#C7E9D9"/></g><path d="M21 358 q7 -4 14 0 t14 0 M104 360 q6 -4 12 0" fill="none" stroke="#70C9DC" stroke-width="1.3" stroke-linecap="round"/><text x="78" y="344" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2620">棚主</text></g>
+      <g class="float f4"><g stroke="#2B2620" stroke-width="1.3" stroke-linejoin="round"><rect x="311.5" y="309" width="10" height="24" rx="2" fill="#B39545"/><rect x="323.0" y="299" width="8" height="34" rx="2" fill="#69C4A0"/><path d="M274.0 346.0 Q285.5 334.0 317.2 329.0 Q350.8 325.0 366.2 336.0 Q375.8 346.0 350.8 351.0 Q322.0 355.0 274.0 346.0 Z" fill="#E0D3A6"/></g><path d="M269 358 q7 -4 14 0 t14 0 M346 360 q6 -4 12 0" fill="none" stroke="#70C9DC" stroke-width="1.3" stroke-linecap="round"/><text x="322" y="344" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2620">棚主</text></g>
+      <g class="float f2"><g stroke="#2B2620" stroke-width="1.4" stroke-linejoin="round"><rect x="164.8" y="166" width="13" height="40" rx="2" fill="#A06134"/><rect x="179.2" y="156" width="15" height="50" rx="2" fill="#B39545"/><rect x="195.8" y="174" width="11" height="32" rx="2" fill="#fff"/><rect x="208.2" y="162" width="14" height="44" rx="2" fill="#A9C167"/><rect x="223.8" y="176" width="10" height="30" rx="2" fill="#69C4A0"/><path d="M120.0 222.0 Q132.8 208.0 171.2 206.0 Q192.0 198.0 219.2 204.0 Q260.8 210.0 280.0 222.0 Q240.0 231.0 200.0 230.0 Q152.0 231.0 120.0 222.0 Z" fill="#E6D7AE"/></g>
+        <text x="200" y="224" text-anchor="middle" font-size="15" font-weight="900" fill="#2B2620">運営チーム</text></g>
+      <text x="200" y="256" text-anchor="middle" font-size="11" fill="#2B2620">経営する・場をととのえる</text>
+      <g font-size="11" fill="#2B2620" text-anchor="middle"><text x="94" y="140">本を気持ちよく売る</text><text x="322" y="376">本を気持ちよく売る</text></g>
+      <!-- お客さんの舟（島めぐり） -->
+      <g stroke="#2B2620" stroke-width="1.2" stroke-linejoin="round">
+        <g class="bob"><g transform="translate(372 214)"><circle cy="-7" r="4.5" fill="#E9CDB4"/><path d="M-14 0 h28 q-3 9 -14 9 q-11 0 -14 -9 Z" fill="#fff"/></g></g>
+        <g class="bob2"><g transform="translate(28 214)"><circle cy="-7" r="4.5" fill="#C7E9D9"/><path d="M-14 0 h28 q-3 9 -14 9 q-11 0 -14 -9 Z" fill="#fff"/></g></g>
+        <g class="bob"><g transform="translate(252 377)"><circle cy="-7" r="4.5" fill="#D4E3B3"/><path d="M-14 0 h28 q-3 9 -14 9 q-11 0 -14 -9 Z" fill="#fff"/></g></g>
+        <g class="bob2"><g transform="translate(200 128)"><rect x="-3" y="-12" width="6" height="12" rx="2" fill="#B39545"/><path d="M-14 0 h28 q-3 9 -14 9 q-11 0 -14 -9 Z" fill="#fff"/></g></g>
+      </g>
+      <g font-size="11" fill="#2B2620" text-anchor="middle">
+        <text x="372" y="240">お客さん</text><text x="28" y="240">お客さん</text>
+        <text x="200" y="152">スポット（手を貸す）</text>
+      </g>
+      <text x="140" y="398" text-anchor="middle" font-size="11" fill="#2B2620">お客さんは島をめぐる</text>
+      <path d="M200 432 L200 270" fill="none" stroke="#2B2620" stroke-width="1" stroke-dasharray="2 3" marker-end="url(#ah)" opacity=".8"/>
+      <text x="208" y="300" font-size="11" fill="#2B2620">寄付で応援</text>
+      <g stroke="#2B2620" stroke-width="1.2">
+        <g transform="translate(154 440)"><circle r="6" cy="-4" fill="#E9CDB4"/><path d="M-9 14 q9 -14 18 0 Z" fill="#E9CDB4"/></g>
+        <g transform="translate(246 440)"><circle r="6" cy="-4" fill="#C7E9D9"/><path d="M-9 14 q9 -14 18 0 Z" fill="#C7E9D9"/></g>
+      </g>
+      <text x="200" y="466" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2620">サポーター（遠くから）</text>
+    </svg>
+  </figure>
+  <div class="merits">
+    <ul>
+      <li class="rv wvb-w" style="--mc:#E6D7AE"><b>運営チーム（2〜4人）</b><span>お店を経営する人たち。物件の契約、お金の管理、場づくり、イベント、棚主さんとのやりとりを担います。それぞれ自分の棚（島）も持ちます。</span></li>
+      <li class="rv wvb-w" style="--mc:#D4E3B3"><b>棚主（7人ほど）</b><span>棚を借りて、自分で選んだ本を並べ、気持ちよく売る、それぞれの島の店主です。棚料を払い、自分の本の売上を受け取ります。何を置くかはそれぞれの自由で、棚主どうしも連携して、フェアやイベントを一緒にひらくこともできます。</span></li>
+      <li class="rv wvb-w" style="--mc:#70C9DC"><b>サポーター</b><span>お店には通えなくても、寄付で遠くから応援してくれる人たち。島々の外から支えてくれる存在です。</span></li>
+      <li class="rv wvb-w" style="--mc:#E9CDB4"><b>お客さん・スポット</b><span>お客さんは、棚主さんたちの島を一つずつめぐりながら、本と出会っていきます。スポットは、得意なことで手を貸してくれる人たちです。</span></li>
+    </ul>
+  </div>
+  <h3 class="rv" style="margin-top:30px">運営の形は「二階建て」</h3>
+  <p class="rv">お店の経営と、毎日の場を分けて考えています。</p>
+  <div class="floors rv">
+    <div class="fl up wvb-s"><span class="tag">2F</span><b>会社</b><span>運営チームで出資し、経営する。物件の契約、お金の管理、大事なことの意思決定を担います。</span></div>
+    <div class="fl down wvb-g"><span class="tag">1F</span><b>お店</b><span>棚主さん、お客さん、サポーターが集まる場。棚料、寄付、イベント、コーヒーが、お店の収入になります。</span></div>
+  </div>
+  <p class="note rv">会社の形（合同会社など）、出資の割合、店番の分担は、まだ決まっていません。集まった仲間と一緒に決めます。</p>
+</section>
+
+<!-- 05 お金のしくみ -->
+<section id="money" class="s-amber">
+  <div class="sec-no rv"><i></i>05 お金のしくみ</div>
+  <h2 class="rv"><span class="hl">本の売上に頼らない、お金の流れ</span></h2>
+  <p class="rv">本は、1冊売れても利益がわずかです。だから、お店を続けるためのお金は、本の売上とは別のところでまかなう設計にしています。棚主さんの本の売上は、お店が預かって、そのまま棚主さんにお返しします。</p>
+  <div class="merits">
+    <h3 class="merits-head rv">お店の収入は、この4つを考えています</h3>
+    <ul>
+      <li class="rv wvb-w" style="--mc:var(--yellow)"><b>棚料</b><span>棚を借りてくれる棚主さんからの利用料。1区画、月2万円前後を目安にしています。</span></li>
+      <li class="rv wvb-w" style="--mc:var(--amber)"><b>寄付</b><span>お店に通えなくても、遠くから応援したい人のための月額の仕組み。月700円ほどを想定しています。</span></li>
+      <li class="rv wvb-w" style="--mc:var(--teal-l)"><b>イベント</b><span>読書会や小さなトークなど。お店に来る理由を増やすことも兼ねています。</span></li>
+      <li class="rv wvb-w" style="--mc:var(--green)"><b>コーヒー</b><span>本を選ぶ時間に寄り添う一杯。大きな売上は見込まず、滞在の心地よさのために。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 05 今の見立て -->
+<section id="numbers" class="s-yellow">
+  <div class="sec-no rv"><i></i>06 今の見立て</div>
+  <h2 class="rv"><span class="hl">数字で見ると、こんな規模です</span></h2>
+  <div class="stats rv">
+    <div><span class="lbl">初期費用</span><b><span class="hl"><small>約</small><span data-count="300">300</span><small>万円</small></span></b></div>
+    <div><span class="lbl">毎月の固定費</span><b><span class="hl"><small>約</small>14.5<small>万円</small></span></b></div>
+    <div><span class="lbl">黒字の目安</span><b><span class="hl"><small>棚主</small>7〜8<small>人</small></span></b></div>
+  </div>
+  <p class="rv">初期費用には、内装や本棚づくりに加えて、半年分の運転資金を含めています。棚主さんが5人だと1年目は30万円ほどの赤字、7〜8人集まれば毎月の固定費をまかなえる、というのが今の試算です。</p>
+  <p class="note rv">2026年に試算した数字です。物件やメンバーの人数で大きく変わるので、仲間と一緒に見直します。初期費用をどう用意するか（出資、借入、助成金など）も、これから一緒に決めたいことの一つです。</p>
+</section>
+
+<!-- 06 仲間を探しています -->
+<section id="members" class="s-teal">
+  <div class="sec-no rv"><i></i>07 仲間を探しています</div>
+  <h2 class="rv"><span class="hl">一緒にお店を経営する人を探しています</span></h2>
+  <p class="rv">いちばん探しているのは、お店の経営そのものを一緒に担ってくれる「運営メンバー」です。2〜4人ほど集まったら、会社をつくるかどうかも含めて、お店づくりを本格的に始めたいと考えています。</p>
+  <dl class="spec rv">
+    <div><dt>募集人数</dt><dd>2〜4人ほど</dd></div>
+    <div><dt>関わり方</dt><dd>複業として。本業や暮らしを続けながら関わってください</dd></div>
+    <div><dt>はじめは</dt><dd>月に数回、話し合いの時間をとるところから</dd></div>
+    <div><dt>お金のこと</dt><dd>立ち上げのお金をどう出しあうかは、一緒に決めたいと考えています。最初のうちは、十分な報酬を出すのは難しい見込みです</dd></div>
+    <div><dt>本屋の経験</dt><dd>なくて大丈夫です</dd></div>
+  </dl>
+
+  <h3 class="rv" style="margin-top:34px">こんな人と、一緒にやりたいです</h3>
+  <ol class="wish rv">
+    <li>本や、本屋という場所を大事に思っている</li>
+    <li>本業や暮らしを大事にしながら、無理のない範囲で関わりたい</li>
+    <li>小さく始めて、長く続けることを面白がれる</li>
+    <li>お金のことを、率直に話しあえる</li>
+    <li>ひとりで決めずに、話しあって決めることができる</li>
+    <li>うまくいかないとき、やめるときのことも、一緒に考えられる</li>
+    <li>お店に通える範囲に住んでいる、または通う予定がある</li>
+  </ol>
+
+  <h3 class="rv" style="margin-top:34px">運営メンバー以外の関わり方もあります</h3>
+  <p class="rv">棚主、サポーター、スポットなど、いろいろな距離で関われる形を考えています（<a href="#structure">04 お店のしくみ</a>の図を見てください）。今の時点で「こういう関わり方ならできるかも」という声も、ぜひ聞かせてください。</p>
+</section>
+
+<!-- 07 進め方 -->
+<section id="flow" class="s-amber">
+  <div class="sec-no rv"><i></i>08 進め方</div>
+  <h2 class="rv"><span class="hl">まずは、お話ししましょう</span></h2>
+  <p class="rv">いきなり「一緒にやる」と決めなくて大丈夫です。話してみて、合わなければそこで終わりにしてかまいません。</p>
+  <ol class="flow">
+    <li class="rv"><h3>声をかける</h3><p>メールかInstagramのDMで、気軽に連絡してください。</p></li>
+    <li class="rv"><h3>お話し</h3><p>オンラインで30分ほど。この構想のことと、あなたが本屋に思うことを話しましょう。</p></li>
+    <li class="rv"><h3>構想を一緒に見直す</h3><p>何度か集まって、お店の姿やお金の計画を、集まった人に合わせて組み直します。</p></li>
+    <li class="rv"><h3>チームをつくる</h3><p>会社の形、立ち上げのお金の出し方、役割分担、やめるときの決まりを話しあって決めます。</p></li>
+    <li class="rv"><h3>物件を探す</h3><p>エリアと条件を決めて、物件を探します。</p></li>
+    <li class="rv"><h3>開店の準備</h3><p>内装、本棚づくり、仕入れ、棚主さんやサポーターの募集を進めます。</p></li>
+    <li class="rv"><h3>オープン</h3><p>小さく始めて、少しずつ島を増やしていきます。</p></li>
+  </ol>
+</section>
+
+<!-- 08 よくある質問 -->
+<section id="faq" class="faq s-green">
+  <div class="sec-no rv"><i></i>09 よくある質問</div>
+  <h2 class="rv"><span class="hl">よくある質問</span></h2>
+  <div class="rv">
+  <details><summary>本屋で働いた経験がなくても大丈夫ですか？</summary><p>大丈夫です。本屋の仕事は、今井がこれまでの経験から分担できます。むしろ、本屋とは違う仕事や暮らしの視点を持ち寄ってもらえるとうれしいです。</p></details>
+  <details><summary>どれくらいの時間を使うことになりますか？</summary><p>最初は月に数回の話し合いから始めます。お店ができたあとの店番などは、集まった人数とそれぞれの暮らしに合わせて決めます。</p></details>
+  <details><summary>お金を出す必要はありますか？</summary><p>立ち上げには初期費用がかかるため、何らかの形でお金を出しあう可能性があります。ただ、出資、借入、助成金などの組み合わせや、一人ひとりの負担の大きさは、まだ決まっていません。集まった人と一緒に決めます。</p></details>
+  <details><summary>「ポケット型書店」とはどういう関係ですか？</summary><p>どちらも「火星が出ている」の今井が考えている本屋のかたちです。ポケット型書店は、既存のスペースの一角に本棚を置く形で、2027年4月以降の実現に向けて場所を探しています。コレクティブ型書店は、仲間と一緒に自分たちのお店を持つ形で、ポケット型とは別の道として温めている構想です。</p></details>
+  <details><summary>以前のチームはどうなったのですか？</summary><p>2026年に3人で検討を進めましたが、それぞれの事情で続けることが難しくなり、チームは解散しました。そのときに検討した内容が、この企画書のもとになっています。</p></details>
+  <details><summary>お店の名前や場所は決まっていますか？</summary><p>まだ決まっていません。どちらも、集まった仲間と一緒に決めたいと思っています。</p></details>
+  <details><summary>運営メンバーではなく、棚主やスポットで関わりたいのですが。</summary><p>ぜひ声をかけてください。お店の準備が進んだら、こちらからご連絡します。</p></details>
+  </div>
+</section>
+
+<!-- 09 声をかける -->
+<section id="contact" class="contact">
+  <div class="sec-no rv"><i></i>10 声をかける</div>
+  <h2 class="rv"><span class="hl">「ちょっと話を聞いてみたい」</span><br><span class="hl">「こういう関わり方なら」</span></h2>
+  <p class="rv">そう思った方は、気軽に声をかけてください。まだ一緒にやるか決めていなくても、まずは話してみるだけでも歓迎です。連絡のときに、次のようなことを書いてもらえると、お話がしやすくなります。</p>
+  <ul class="tell rv">
+    <li>お名前（ニックネームでも）</li>
+    <li>本や本屋との関わり</li>
+    <li>関わり方のイメージ（運営メンバー、棚主、スポットなど）</li>
+    <li>住んでいるエリア</li>
+  </ul>
+  <div class="cta rv" style="margin-top:52px">
+    <a class="btn sway" href="https://www.instagram.com/kaseigadeteiru/" target="_blank" rel="noopener"><svg class="shape" viewBox="0 0 342 60" preserveAspectRatio="none" aria-hidden="true"><path class="js-btn" fill="#fff" stroke="#2B2620" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><span class="txt">InstagramのDMで声をかける</span><span class="arrow"><svg viewBox="0 0 44 44" aria-hidden="true"><path class="js-dot" fill="#70C9DC" stroke="#2B2620" stroke-width="1"/></svg><b>→</b></span></a>
+  </div>
+  <p class="alt rv" style="margin-top:84px">メールでも受け付けています。<br><span class="addr wvb-w">kaseigadeteiru@gmail.com</span><br><span class="note" style="color:#333">件名に「コレクティブ型書店」と入れてください。</span></p>
+</section>
+
+<!-- 企画者 -->
+<section id="profile" class="s-teal">
+  <div class="sec-no rv"><i></i>企画者</div>
+  <div class="profile rv">
+    <img class="wvb" src="assets/profile.webp" alt="企画者・今井峻介の写真" loading="lazy" width="600" height="800">
+    <div>
+      <p class="name">今井峻介<span class="mono" style="font-size:11px;font-weight:400;color:var(--sub);margin-left:10px">書店「火星が出ている」店主</span></p>
+      <p>1984年生まれ。東京農工大学大学院修士課程を修了後、ハウス食品株式会社に入社（研究開発職）。その後、株式会社フィンチジャパン（コンサルタント）、認定NPO法人フローレンス（事業開発、マネージャー）を経て、2024年に個人事業主に。</p>
+      <p>学校に行かない生活を選んだこども2人と一緒にホームスクーリングをしながら、主にソーシャルセクターで事業開発、組織開発、調査・研究を担当しています。</p>
+      <p>2024年8月に、書店「火星が出ている」を開店。ひとりで静かに本を読む読書会「小さく逃げる夜」や、誰にも言いたくないことを手紙で受けとる「受けとるよ」などの取り組みを続けています。</p>
+      <ul class="links">
+        <li><a href="https://www.instagram.com/kaseigadeteiru/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="lt">@kaseigadeteiru</span></a></li>
+        <li><a href="https://open.spotify.com/show/2crMXqc423Q7HBLZWMX5b1" target="_blank" rel="noopener"><span class="k">Podcast</span><span class="lt">くらしのはなし</span></a></li>
+        <li><a href="https://shigotokudasai2025.studio.site/" target="_blank" rel="noopener"><span class="k">Work</span><span class="lt">「仕事ください」ページ</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>COLLECTIVE BOOKSTORE（仮）</span>
+  <span>© 2026 今井峻介</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function blob(w,h,n,amp,t,speed,pill){
+    var m=4,a=w/2-m,b=h/2-m,cx=w/2,cy=h/2,pts=[];
+    for(var i=0;i<n;i++){
+      var th=Math.PI*2*i/n,c=Math.cos(th),s=Math.sin(th),e=pill?0.5:1;
+      var x=a*Math.sign(c)*Math.pow(Math.abs(c),e),y=b*Math.sign(s)*Math.pow(Math.abs(s),e);
+      var k=1+amp*Math.sin(t*speed+i*2.3)+amp*0.6*Math.sin(t*speed*0.7+i*4.1);
+      var ky=1+amp*1.8*Math.sin(t*speed*1.1+i*1.7);
+      pts.push([cx+x*k,cy+y*ky]);
+    }
+    var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(var j=0;j<n;j++){
+      var p0=pts[(j-1+n)%n],p1=pts[j],p2=pts[(j+1)%n],p3=pts[(j+2)%n];
+      d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+    }
+    return d+' Z';
+  }
+  function wavyPill(w,h){
+    var r=h/2-4,y0=4,y1=h-4,x0=h/2,x1=w-h/2,n=Math.max(2,Math.round((x1-x0)/26)),seg=(x1-x0)/n,d='M'+x0+' '+y0,i,a;
+    for(i=0;i<n;i++){a=(i%2?1:-1)*(1.1+(i*7%3)*.35);d+=' Q'+(x0+seg*(i+.5)).toFixed(1)+' '+(y0+a).toFixed(1)+' '+(x0+seg*(i+1)).toFixed(1)+' '+y0}
+    d+=' A'+r+' '+r+' 0 0 1 '+x1+' '+y1;
+    for(i=n-1;i>=0;i--){a=(i%2?-1:1)*(1.1+(i*5%3)*.35);d+=' Q'+(x0+seg*(i+.5)).toFixed(1)+' '+(y1+a).toFixed(1)+' '+(x0+seg*i).toFixed(1)+' '+y1}
+    return d+' A'+r+' '+r+' 0 0 1 '+x0+' '+y0+' Z';
+  }
+  var btnD=wavyPill(342,60);
+  document.querySelectorAll('.js-btn').forEach(function(p){p.setAttribute('d',btnD)});
+  var dots=document.querySelectorAll('.js-dot');
+  function drawDots(t){var d=blob(44,44,10,0.025,t+3,1.3,false);dots.forEach(function(p){p.setAttribute('d',d)})}
+  drawDots(0);
+
+  function countUp(el){
+    var to=+el.getAttribute('data-count'),t0=null,dur=1200;
+    if(reduce){el.textContent=String(to);return}
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=String(Math.round(to*e));if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+
+  /* 区切り：手描きの波と、本をのせた小さな島々（島ごとに、ゆっくり浮かぶ） */
+  var COLORS=['#70C9DC','#69C4A0','#A9C167','#B39545','#A06134','#fff'];
+  var LAND=['#E6D7AE','#D4E3B3','#E9CDB4','#C7E9D9','#E0D3A6'];
+  var INK='#2B2620',NS='http://www.w3.org/2000/svg';
+  function rnd(seed){var x=Math.sin(seed*999)*10000;return x-Math.floor(x)}
+  function wavePath(seed){
+    /* 長さも高さもばらばらな波を、手で引いたように */
+    var x=0,y=10,d='M0 '+y,i=0,up=true;
+    while(x<1000){
+      var len=22+rnd(seed+i*3.1)*46,amp=1.5+rnd(seed+i*5.7)*6.5;
+      if(rnd(seed+i*7.3)<.18){ /* ときどき、ほぼ平らに流れる */
+        var nx=x+len*1.6,ny=10+(rnd(seed+i*2.2)-.5)*2;
+        d+=' Q'+(x+len*.8).toFixed(1)+' '+(ny+(rnd(seed+i)-.5)*2).toFixed(1)+' '+nx.toFixed(1)+' '+ny.toFixed(1);x=nx;y=ny;
+      }else{
+        var cx=x+len*(.35+rnd(seed+i*1.9)*.3),cy=10+(up?-amp:amp),nx2=x+len,ny2=10+(rnd(seed+i*4.4)-.5)*2.4;
+        d+=' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+nx2.toFixed(1)+' '+ny2.toFixed(1);x=nx2;y=ny2;up=!up;
+      }
+      i++;
+    }
+    return d;
+  }
+  function shapePath(k,cx,cy,w){
+    var h=w/2;function f(x,y){return (cx+x).toFixed(1)+' '+(cy+y).toFixed(1)}
+    if(k===0)return 'M'+f(-h,6)+' Q'+f(-w*.4,-10)+' '+f(0,-12)+' Q'+f(w*.4,-10)+' '+f(h,6)+' Q'+f(w*.3,16)+' '+f(0,16)+' Q'+f(-w*.3,16)+' '+f(-h,6)+' Z';
+    if(k===1)return 'M'+f(-h,8)+' Q'+f(-w*.42,-6)+' '+f(-w*.18,-8)+' Q'+f(-w*.05,-16)+' '+f(w*.12,-10)+' Q'+f(w*.38,-4)+' '+f(h,8)+' Q'+f(w*.25,17)+' '+f(0,16)+' Q'+f(-w*.3,17)+' '+f(-h,8)+' Z';
+    if(k===2)return 'M'+f(-h,10)+' Q'+f(-w*.38,2)+' '+f(-w*.2,-6)+' Q'+f(-w*.06,-20)+' '+f(w*.12,-14)+' Q'+f(w*.32,-8)+' '+f(h,10)+' Q'+f(w*.2,19)+' '+f(-w*.05,17)+' Q'+f(-w*.35,19)+' '+f(-h,10)+' Z';
+    if(k===3)return 'M'+f(-h,4)+' Q'+f(-w*.46,-7)+' '+f(-w*.2,-7)+' L'+f(w*.05,-8)+' Q'+f(w*.32,-10)+' '+f(w*.44,-2)+' Q'+f(w*.54,6)+' '+f(w*.44,10)+' Q'+f(w*.22,15)+' '+f(w*.06,10)+' Q'+f(-w*.1,17)+' '+f(-w*.3,14)+' Q'+f(-w*.52,12)+' '+f(-h,4)+' Z';
+    return 'M'+f(-h,10)+' Q'+f(-w*.38,-2)+' '+f(-w*.05,-7)+' Q'+f(w*.3,-11)+' '+f(w*.46,0)+' Q'+f(w*.56,10)+' '+f(w*.3,15)+' Q'+f(0,19)+' '+f(-h,10)+' Z';
+  }
+  function isleSvg(seed){
+    var w=Math.round(70+rnd(seed)*46),h=84,nb=2+Math.floor(rnd(seed+1)*3),books='',bw=[],tot=0;
+    for(var k=0;k<nb;k++){var bwk=7+Math.round(rnd(seed+k*3+2)*6);bw.push(bwk);tot+=bwk+1.5}
+    var bx=w/2-tot/2+(rnd(seed+9)-.5)*8;
+    for(var j=0;j<nb;j++){
+      var bh=18+Math.round(rnd(seed+j*5+4)*19),c=COLORS[Math.floor(rnd(seed+j*7+6)*COLORS.length)];
+      var tilt=(j===nb-1&&rnd(seed+j)<.5)?' transform="rotate('+(6+rnd(seed+j*2)*8).toFixed(1)+' '+(bx).toFixed(1)+' 58)"':'';
+      books+='<rect x="'+bx.toFixed(1)+'" y="'+(58-bh)+'" width="'+bw[j]+'" height="'+bh+'" rx="2" fill="'+c+'"'+tilt+'/>';
+      bx+=bw[j]+1.5;
+    }
+    var land=LAND[Math.floor(rnd(seed+11)*LAND.length)],kind=Math.floor(rnd(seed+13)*5);
+    var isl='<path d="'+shapePath(kind,w/2,62,w-8)+'" fill="'+land+'"/>';
+    return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><g stroke="'+INK+'" stroke-width="1.3" stroke-linejoin="round" filter="url(#roughL)">'+books+isl+'</g></svg>';
+  }
+  document.querySelectorAll('main section').forEach(function(sec,si){
+    var L=document.createElement('div');L.className='ledge rv-ledge';L.setAttribute('aria-hidden','true');
+    var seed=si*17+3;
+    var wv='<svg class="wv" viewBox="0 0 1000 20" preserveAspectRatio="none"><path d="'+wavePath(seed)+'" fill="none" stroke="'+INK+'" stroke-width="1.15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+    var n=2+(rnd(seed+40)<.55?1:0),html='';
+    for(var k=0;k<n;k++){
+      var left=((k+.5)/n*100+(rnd(seed+k*13)-.5)*10).toFixed(1);
+      html+='<span class="isle" style="left:'+left+'%"><span class="in-i" style="--d:'+(0.1+k*.18).toFixed(2)+'s"><span class="flt" style="--t:'+(4.6+rnd(seed+k*3)*2.8).toFixed(2)+'s;--dl:-'+(rnd(seed+k*5)*3).toFixed(2)+'s">'+isleSvg(seed*7+k*31)+'</span></span></span>';
+    }
+    L.innerHTML=wv+html;
+    sec.insertBefore(L,sec.firstChild);
+  });
+
+  /* プロフィールのリンク：本と丸が走ってきて並ぶ */
+  var parades=[];
+  document.querySelectorAll('.links a').forEach(function(a,li){
+    var P=document.createElement('span');P.className='parade';P.setAttribute('aria-hidden','true');
+    var row=document.createElement('span');row.className='row';P.appendChild(row);
+    for(var k=0;k<6;k++){
+      var isO=rnd(li*7+k*3+11)<0.35,c=COLORS[Math.floor(rnd(li*13+k*5+2)*COLORS.length)];
+      var w=isO?(10+Math.round(rnd(k+li*9)*7)):(8+Math.round(rnd(k*3+li)*5)),h=isO?w:(18+Math.round(rnd(k*5+li*2)*12));
+      var e=document.createElement('i');e.className=isO?'o':'bk';
+      e.style.setProperty('--c',c);e.style.setProperty('--w',w+'px');e.style.setProperty('--h',h+'px');
+      e.style.setProperty('--k',k);e.style.setProperty('--t',((rnd(k*11+li)-0.5)*10).toFixed(1)+'deg');
+      row.appendChild(e);
+    }
+    a.appendChild(P);parades.push({a:a,P:P,row:row});
+  });
+  function layoutParades(){
+    var vw=document.documentElement.clientWidth;
+    parades.forEach(function(o){
+      var ar=o.a.getBoundingClientRect(),rw=o.row.offsetWidth+4;
+      var left=ar.width-rw-4-24,width=Math.max(rw+24,vw-(ar.left+left)-1);
+      o.P.style.left=left+'px';o.P.style.width=width+'px';
+      o.row.querySelectorAll('i').forEach(function(i){i.style.setProperty('--off',(width+20)+'px')});
+    });
+  }
+  layoutParades();window.addEventListener('resize',layoutParades);
+  var linkList=document.querySelector('.links'),goTimers=[];
+  if(linkList&&!reduce&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      goTimers.forEach(clearTimeout);goTimers=[];
+      if(e.intersectionRatio>=0.6){parades.forEach(function(o,i){goTimers.push(setTimeout(function(){o.a.classList.add('go')},300+i*450))})}
+      else if(e.intersectionRatio===0){parades.forEach(function(o){o.a.classList.remove('go')})}
+    })},{threshold:[0,0.6]}).observe(linkList);
+  }
+
+  /* 表紙の島の本：カーソルが近づくと伸びて傾く。白い本だけは恥ずかしがって沈む。タップで順番に跳ねる */
+  (function(){
+    var svg=document.querySelector('.island svg');if(!svg||reduce)return;
+    var books=[].map.call(svg.querySelectorAll('.pb'),function(g){return{g:g,cx:+g.getAttribute('data-cx'),by:+g.getAttribute('data-by')||166,shy:g.hasAttribute('data-shy'),l:0,vl:0,a:0,va:0}});
+    var pp=null,run=false;
+    function frame(){
+      var mv=false;
+      books.forEach(function(b){
+        var tl=0,ta=0;
+        if(pp){var dx=pp.x-b.cx,near=Math.max(0,1-Math.abs(dx)/130)*pp.f;
+          if(b.shy){tl=-24*near;ta=-Math.max(-10,Math.min(10,dx*0.1))*near}
+          else{tl=16*near;ta=Math.max(-12,Math.min(12,dx*0.12))*near}}
+        b.vl+=(tl-b.l)*0.02;b.vl*=0.84;b.l+=b.vl;
+        b.va+=(ta-b.a)*0.02;b.va*=0.84;b.a+=b.va;
+        b.g.setAttribute('transform','translate(0 '+(-b.l).toFixed(2)+') rotate('+b.a.toFixed(2)+' '+b.cx+' '+b.by+')');
+        if(Math.abs(b.vl)+Math.abs(b.va)>0.01||Math.abs(tl-b.l)+Math.abs(ta-b.a)>0.1)mv=true;
+      });
+      if(mv)requestAnimationFrame(frame);else run=false;
+    }
+    function go(){if(!run){run=true;requestAnimationFrame(frame)}}
+    function toSvg(e){var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse());return{x:q.x,y:q.y}}
+    window.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      var q=toSvg(e),f=(q.y>-40&&q.y<300&&q.x>-60&&q.x<450)?1:0;
+      pp=f?{x:q.x,y:q.y,f:Math.max(0,Math.min(1,1-(q.y-120)/180))}:null;go();
+    },{passive:true});
+    svg.parentNode.addEventListener('click',function(){
+      books.forEach(function(b,i){setTimeout(function(){b.vl+=b.shy?-5:6;go()},i*110)});
+    });
+  })();
+
+  /* 目次ボタン */
+  (function(){
+    var btn=document.querySelector('.menu-btn'),panel=document.getElementById('menu-panel'),cover=document.querySelector('.cover');
+    if(!btn||!panel)return;
+    if('IntersectionObserver' in window&&cover){
+      new IntersectionObserver(function(es){es.forEach(function(e){btn.classList.toggle('show',!e.isIntersecting)})},{threshold:0}).observe(cover);
+    }else{btn.classList.add('show')}
+    function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');
+      panel.querySelectorAll('.menu-ledge i').forEach(function(i){i.style.animation='none';i.offsetWidth;i.style.animation=''});
+      var f=panel.querySelector('a');if(f)f.focus({preventScroll:true})}
+    function close(back){panel.hidden=true;btn.setAttribute('aria-expanded','false');if(back)btn.focus({preventScroll:true})}
+    btn.addEventListener('click',open);
+    panel.querySelector('.menu-close').addEventListener('click',function(){close(true)});
+    panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close(true)});
+    document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))close(false)});
+  })();
+
+  /* スクロールで現れる */
+  var targets=document.querySelectorAll('.rv, section h2, .rv-ledge');
+  if(reduce||!('IntersectionObserver' in window)){
+    targets.forEach(function(el){el.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(el);
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:.12});
+    targets.forEach(function(el){io.observe(el)});
+  }
+
+  if(reduce){document.querySelectorAll('.ferry').forEach(function(f){var m=f.querySelector('animateMotion');if(m)m.remove();f.setAttribute('transform','translate('+f.getAttribute('data-rest')+')')});return}
+  var t0=performance.now();
+  (function loop(now){drawDots((now-t0)/1000);requestAnimationFrame(loop)})(t0);
+})();
+</script>
+</body>
+</html>
